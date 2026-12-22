@@ -1,0 +1,17 @@
+
+> peer2share@1.1.0 test
+> node --test tests/*.test.cjs
+
+✔ path helpers reject traversal and pick collision-free names (46.8271ms)
+✔ pairing, copy, collision handling, move, and duplicate root names (1661.7837ms)
+✔ declined pairing and sending to an unpaired computer fail cleanly (935.3125ms)
+✔ share links serve pages, downloads, folders, and stop cleanly (851.2009ms)
+✔ unpaired clients are refused at the transfer endpoint (22.5125ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6013.62

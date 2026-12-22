@@ -75,6 +75,12 @@ export default function SendView({
     }
   };
 
+  const sendText = selected
+    ? selected.kind === 'mobile'
+      ? `${mode === 'move' ? "Move" : "Copy"} to ${selected.name} — it saves from its browser`
+      : `${mode === 'move' ? "Move" : "Copy"} to ${selected.name}`
+    : 'Send files';
+
   const handleSend = async () => {
     if (!selected || items.length === 0 || sending) return;
     setSending(true);
@@ -198,7 +204,6 @@ export default function SendView({
             </span>
           </button>
         </section>
-        </section>
 
         <section className="panel mode-panel" aria-labelledby="mode-heading">
           <div className="panel-head">
@@ -281,8 +286,8 @@ export default function SendView({
                 <span>
                   {selected
                     ? selected.kind === 'mobile'
-                      ? `${mode === 'move' ? 'Move' : 'Copy'} to ${selected.name} — it saves from its browser`
-                      : `${mode === 'move' ? 'Move' : 'Copy'} to ${selected.name}'
+                      ? `${mode === "move" ? "Move" : "Copy"} to ${selected.name} — it saves from its browser`
+                      : `${mode === "move" ? "Move" : "Copy"} to ${selected.name}`
                     : 'Choose an online device to continue'}
                 </span>
               </div>
@@ -301,7 +306,7 @@ export default function SendView({
         </div>
         <button type="button" className="btn btn-primary btn-lg send-button" disabled={!canSend} onClick={handleSend}>
           {sending ? <LoaderCircle size={18} className="spin" /> : <Send size={17} />}
-          {sending ? 'Starting transfer…' : selected ? `Send to ${selected.name}` : 'Send files'}
+          {sending ? 'Starting transfer…' : sendText}
         </button>
       </div>
     </div>

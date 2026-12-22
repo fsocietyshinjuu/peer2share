@@ -79,6 +79,11 @@ function ActiveTransferCard({
   const waiting = transfer.status === 'waiting';
   const canCancel = isOutgoing && transfer.status !== 'completing' && transfer.status !== 'cancelling';
   const etaText = waiting ? 'Waiting for phone' : transfer.speedBps > 0 ? `${formatEta(transfer.etaSeconds)} left` : 'Calculating…';
+  const title = waiting
+    ? 'Open the page on the phone and tap Save'
+    : isOutgoing
+      ? `${transfer.mode === 'move' ? 'Moving' : 'Sending'} to ${transfer.peerName}`
+      : `Receiving from ${transfer.peerName}`;
 
   const handleCancel = async () => {
     setCancelling(true);

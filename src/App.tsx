@@ -427,6 +427,7 @@ export default function App() {
                 onClear={() => setSendItems([])}
                 onSend={handleSend}
                 onNavigate={navigate}
+                onOpenPhoneQr={() => {}}
                 onError={(message) => addToast('error', 'Couldn\'t add items', message)}
               />
             )}
@@ -462,8 +463,10 @@ export default function App() {
                 devices={state.devices}
                 config={state.config}
                 network={state.network}
+                mobile={state.mobile}
                 platform={platform}
                 notify={notify}
+                onRotateMobileKey={async () => { await api.rotateMobileKey(); } }
               />
             )}
             {view === 'settings' && <SettingsView state={state} notify={notify} />}
