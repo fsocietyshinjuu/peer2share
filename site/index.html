@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peer2Share — Send, share, copy &amp; move files between your computers</title>
+    <meta
+      name="description"
+      content="Peer2Share is a free, open-source desktop app that sends, shares, copies, and moves files directly between computers on your local network. No cloud, no accounts, no size limits."
+    />
+    <meta name="theme-color" content="#080b13" />
+    <meta property="og:title" content="Peer2Share — Direct file transfer for your local network" />
+    <meta
+      property="og:description"
+      content="Copy, move, or share files between your computers over LAN. Verified with SHA-256, paired with approval, and completely open source."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/app-send.png" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="aurora" aria-hidden="true">
+      <span class="aurora-blob aurora-blob--one"></span>
+      <span class="aurora-blob aurora-blob--two"></span>
+      <span class="aurora-blob aurora-blob--three"></span>
+      <span class="aurora-grid"></span>
+    </div>
+
+    <header class="site-header" id="top">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="Peer2Share home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22">
+              <defs>
+                <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#c4b5fd" />
+                  <stop offset="0.52" stop-color="#8b7dff" />
+                  <stop offset="1" stop-color="#22d3ee" />
+                </linearGradient>
+              </defs>
+              <circle cx="9.5" cy="16" r="5.4" fill="none" stroke="url(#brand-grad)" stroke-width="2.5" />
+              <circle cx="22.5" cy="16" r="5.4" fill="none" stroke="url(#brand-grad)" stroke-width="2.5" opacity="0.78" />
+              <path d="M13.2 13.3h5.6M13.2 18.7h5.6" stroke="url(#brand-grad)" stroke-width="2.3" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span>Peer2Share</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#modes">Copy · Move · Share</a>
+          <a href="#how">How it works</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#security">Security</a>
+          <a href="https://github.com/fsocietyshinjuu/peer2share" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="https://github.com/fsocietyshinjuu/peer2share/releases/latest" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+            Download
+          </a>
+          <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-copy reveal">
+            <span class="pill">
+              <span class="pill-dot"></span>
+              Free &amp; open source · Windows, macOS, Linux
+            </span>
+            <h1>
+              Send files between your computers.<br />
+              <span class="grad-text">Nothing in between.</span>
+            </h1>
+            <p class="hero-lead">
+              Peer2Share moves files straight from one computer to another over your local network. Copy, move, or share a
+              download link — no cloud, no accounts, no upload limits.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="https://github.com/fsocietyshinjuu/peer2share/releases/latest" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download latest release
+              </a>
+              <a class="btn btn-secondary btn-lg" href="https://github.com/fsocietyshinjuu/peer2share" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg>
+                View on GitHub
+              </a>
+            </div>
+            <ul class="hero-meta">
+              <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> No account or sign-up</li>
+              <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> No file size limits</li>
+              <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> MIT licensed</li>
+            </ul>
+          </div>
+
+          <div class="hero-shot reveal" data-reveal-delay="1">
+            <div class="shot-glow" aria-hidden="true"></div>
+            <div class="window-frame">
+              <div class="window-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-title">Peer2Share — Send files</span>
+                <span class="window-chip"><span class="window-chip-dot"></span> Ready on your network</span>
+              </div>
+              <img
+                src="assets/app-send.png"
+                width="1220"
+                height="778"
+                alt="Peer2Share desktop app showing the Send files screen with a drop zone, destination picker, and Copy or Move options."
+                class="window-image"
+                loading="eager"
+              />
+            </div>
+            <div class="float-card float-card--tl" aria-hidden="true">
+              <span class="float-icon float-icon--green">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+              </span>
+              <div><strong>SHA-256 verified</strong><span>Every file, every time</span></div>
+            </div>
+            <div class="float-card float-card--br" aria-hidden="true">
+              <span class="float-icon float-icon--violet">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+              </span>
+              <div><strong>Direct on your LAN</strong><span>Nothing touches the cloud</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats-strip">
+        <div class="container stats-grid">
+          <div class="stat reveal"><strong>0 bytes</strong><span>uploaded to any cloud</span></div>
+          <div class="stat reveal" data-reveal-delay="1"><strong>3 ways</strong><span>copy, move, or share a link</span></div>
+          <div class="stat reveal" data-reveal-delay="2"><strong>256-bit</strong><span>per-device pairing tokens</span></div>
+          <div class="stat reveal" data-reveal-delay="3"><strong>100%</strong><span>open source under MIT</span></div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Why Peer2Share</span>
+            <h2>Everything you need to move files between machines</h2>
+            <p>Built for the two (or ten) computers on your desk, in your home office, or on the same Wi-Fi.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <span class="feature-icon feature-icon--cyan">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+              </span>
+              <h3>Copy</h3>
+              <p>Keep the originals where they are. Files land in the other computer's receive folder with collision-safe names — nothing is ever overwritten.</p>
+            </article>
+
+            <article class="feature-card reveal" data-reveal-delay="1">
+              <span class="feature-icon feature-icon--violet">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /><path d="M5 5v14" opacity=".45" /></svg>
+              </span>
+              <h3>Move</h3>
+              <p>Relocate files and folders with confidence. Originals are deleted only after every file arrives and passes its SHA-256 integrity check.</p>
+            </article>
+
+            <article class="feature-card reveal" data-reveal-delay="2">
+              <span class="feature-icon feature-icon--violet">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+              </span>
+              <h3>Share links &amp; QR</h3>
+              <p>Turn anything into a temporary link anyone on your network can open in a browser. No app needed to receive. Set an expiry, show a QR code, stop it anytime.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <span class="feature-icon feature-icon--green">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+              </span>
+              <h3>Pairing needs approval</h3>
+              <p>A computer can't send you files until you accept its pairing request in person. Paired devices get their own random access tokens.</p>
+            </article>
+
+            <article class="feature-card reveal" data-reveal-delay="1">
+              <span class="feature-icon feature-icon--cyan">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><path d="M12 20h.01" /></svg>
+              </span>
+              <h3>Finds your computers</h3>
+              <p>Devices on the same Wi-Fi or LAN discover each other automatically. Across subnets or VPNs? Connect with an IP address in one step.</p>
+            </article>
+
+            <article class="feature-card reveal" data-reveal-delay="2">
+              <span class="feature-icon feature-icon--green">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2.5Z" /><path d="M8 7h6" /><path d="M8 11h6" /></svg>
+              </span>
+              <h3>Open source, no lock-in</h3>
+              <p>MIT licensed, built with Electron and React. Read every line, open an issue, or build it yourself from source.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modes -->
+      <section class="section section--tinted" id="modes">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Three ways to send</span>
+            <h2>Copy it. Move it. Or share it with a link.</h2>
+            <p>Pick the action that fits the moment. Every option runs entirely over your local network.</p>
+          </div>
+
+          <div class="mode-grid">
+            <article class="mode-card reveal">
+              <div class="mode-card-top">
+                <span class="mode-badge mode-badge--cyan">Copy</span>
+                <span class="mode-tag">Keep both</span>
+              </div>
+              <h3>Send a copy, keep the original</h3>
+              <p>Drag in files or whole folders, pick the paired computer, and hit send. The receiver stores everything safely in its own receive folder.</p>
+              <ul class="check-list">
+                <li>Folders keep their structure</li>
+                <li>Existing files are never overwritten</li>
+                <li>Live progress, speed, and ETA</li>
+              </ul>
+            </article>
+
+            <article class="mode-card mode-card--featured reveal" data-reveal-delay="1">
+              <div class="mode-card-top">
+                <span class="mode-badge mode-badge--violet">Move</span>
+                <span class="mode-tag">Verified delete</span>
+              </div>
+              <h3>Move files, safely</h3>
+              <p>Peer2Share transfers the files, checks every SHA-256 hash, confirms the receiver committed them to disk, and only then removes the originals.</p>
+              <ul class="check-list">
+                <li>Two-phase commit with integrity check</li>
+                <li>Originals stay if anything fails</li>
+                <li>Empty folders are cleaned up too</li>
+              </ul>
+            </article>
+
+            <article class="mode-card reveal" data-reveal-delay="2">
+              <div class="mode-card-top">
+                <span class="mode-badge mode-badge--green">Share</span>
+                <span class="mode-tag">Browser link</span>
+              </div>
+              <h3>Send a link, not an app</h3>
+              <p>Create a private link for the people on your network. They open it in any browser, browse folders, and download — no install required.</p>
+              <ul class="check-list">
+                <li>15 min, 1 hour, or 24 hour expiry</li>
+                <li>QR code and one-click copy</li>
+                <li>Streamed with the files staying on your PC</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">How it works</span>
+            <h2>From one computer to another in four steps</h2>
+            <p>No configuration files, no port forwarding, no cloud storage in the middle.</p>
+          </div>
+
+          <ol class="steps-grid">
+            <li class="step-card reveal">
+              <span class="step-number">01</span>
+              <span class="step-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" /></svg>
+              </span>
+              <h3>Open it on both computers</h3>
+              <p>Install Peer2Share on the two machines and make sure they're on the same Wi-Fi or LAN. They find each other automatically.</p>
+            </li>
+            <li class="step-card reveal" data-reveal-delay="1">
+              <span class="step-number">02</span>
+              <span class="step-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+              </span>
+              <h3>Pair once</h3>
+              <p>Select Pair next to the other computer. A request appears on its screen — accept it there, and the two devices exchange private tokens.</p>
+            </li>
+            <li class="step-card reveal" data-reveal-delay="2">
+              <span class="step-number">03</span>
+              <span class="step-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m17 8-5-5-5 5" /><path d="M12 3v12" /></svg>
+              </span>
+              <h3>Drop, choose, send</h3>
+              <p>Drag in your files or folders, choose Copy or Move, and press send. Watch progress, speed, and remaining time in Transfers.</p>
+            </li>
+            <li class="step-card reveal" data-reveal-delay="3">
+              <span class="step-number">04</span>
+              <span class="step-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+              </span>
+              <h3>Done — verified</h3>
+              <p>Every file is checked against its SHA-256 hash as it arrives. The receiver confirms delivery, and the transfer is recorded in history.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Screenshots -->
+      <section class="section section--tinted" id="screenshots">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">A look inside</span>
+            <h2>Calm, focused, and built for real work</h2>
+            <p>A dark, distraction-free interface that keeps transfers, devices, and settings one click apart.</p>
+          </div>
+
+          <div class="gallery reveal">
+            <div class="gallery-main">
+              <div class="window-frame window-frame--gallery">
+                <div class="window-bar">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="window-title" id="gallery-title">Share files</span>
+                </div>
+                <img id="gallery-image" src="assets/app-share.png" width="1220" height="778" alt="Peer2Share Share files screen with link settings and expiry options." loading="lazy" />
+              </div>
+            </div>
+            <div class="gallery-thumbs" role="tablist" aria-label="App screenshots">
+              <button class="gallery-thumb is-active" role="tab" aria-selected="true" data-title="Share files" data-image="assets/app-share.png" data-alt="Peer2Share Share files screen with link settings and expiry options.">
+                <img src="assets/app-share.png" alt="" loading="lazy" />
+                <span>Share</span>
+              </button>
+              <button class="gallery-thumb" role="tab" aria-selected="false" data-title="Devices" data-image="assets/app-devices.png" data-alt="Peer2Share Devices screen with local address, manual connect, and nearby computers.">
+                <img src="assets/app-devices.png" alt="" loading="lazy" />
+                <span>Devices</span>
+              </button>
+              <button class="gallery-thumb" role="tab" aria-selected="false" data-title="Transfers &amp; history" data-image="assets/app-activity.png" data-alt="Peer2Share Transfers screen showing progress and history.">
+                <img src="assets/app-activity.png" alt="" loading="lazy" />
+                <span>Transfers</span>
+              </button>
+              <button class="gallery-thumb" role="tab" aria-selected="false" data-title="Settings" data-image="assets/app-settings.png" data-alt="Peer2Share Settings screen with computer name, receive folder, and startup options.">
+                <img src="assets/app-settings.png" alt="" loading="lazy" />
+                <span>Settings</span>
+              </button>
+              <button class="gallery-thumb" role="tab" aria-selected="false" data-title="Send files" data-image="assets/app-send.png" data-alt="Peer2Share Send files screen with drop zone and Copy or Move options.">
+                <img src="assets/app-send.png" alt="" loading="lazy" />
+                <span>Send</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security -->
+      <section class="section" id="security">
+        <div class="container security-wrap">
+          <div class="security-copy reveal">
+            <span class="eyebrow">Private by design</span>
+            <h2>Your files never leave your network</h2>
+            <p>
+              Peer2Share is a peer-to-peer tool, not a service. There is no relay server, no telemetry, and no account system.
+              Transfers travel directly over your LAN between two copies of the app.
+            </p>
+            <ul class="security-list">
+              <li>
+                <span class="security-check"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+                <div><strong>Two-sided pairing approval</strong><span>Requests expire in 60 seconds and produce per-device bearer tokens.</span></div>
+              </li>
+              <li>
+                <span class="security-check"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+                <div><strong>End-to-end file verification</strong><span>Each file is hashed while streaming and checked on arrival before it's accepted.</span></div>
+              </li>
+              <li>
+                <span class="security-check"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+                <div><strong>Hardened desktop shell</strong><span>Context isolation on, Node integration off, navigation locked down, links opened safely.</span></div>
+              </li>
+              <li>
+                <span class="security-check"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+                <div><strong>Path traversal protection</strong><span>File names are sanitised and resolved inside the receive folder; temporary files never masquerade as finished ones.</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="security-terminal reveal" data-reveal-delay="1" aria-hidden="true">
+            <div class="terminal-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="terminal-title">peer2share — transfer log</span>
+            </div>
+            <pre><code><span class="t-muted">$</span> pairing request <span class="t-violet">from</span> studio-mac
+<span class="t-green">✓</span> accepted · token exchanged <span class="t-muted">(256-bit)</span>
+<span class="t-muted">→</span> scanning selection…
+   docs/           42 files    318.4 MB
+   render.mp4       1 file     1.24 GB
+<span class="t-violet">⇄</span> moving to studio-mac <span class="t-cyan">192.168.1.42:47800</span>
+   sha256 check <span class="t-green">passed</span>  <span class="t-muted">1142 / 1142 files</span>
+<span class="t-green">✓</span> delivery confirmed · originals removed
+<span class="t-muted">ready on your network</span> <span class="t-caret"></span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="section" id="download">
+        <div class="container">
+          <div class="download-panel reveal">
+            <div class="download-glow" aria-hidden="true"></div>
+            <span class="eyebrow">Get Peer2Share</span>
+            <h2>Ready when you are</h2>
+            <p>Download the latest release for your platform. Installers are built automatically by GitHub Actions from the source in this repository.</p>
+
+            <div class="download-grid">
+              <a class="download-card" href="https://github.com/fsocietyshinjuu/peer2share/releases/latest" target="_blank" rel="noopener">
+                <span class="download-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3v-6ZM11.5 4.3 21 3v8.5h-9.5v-7.2ZM3 12.5h7.5v7L3 18.5v-6ZM11.5 12.5H21V21l-9.5-1.3v-7.2Z" /></svg>
+                </span>
+                <div><strong>Windows</strong><span>Installer (.exe) · 64-bit</span></div>
+                <svg class="download-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+              </a>
+              <a class="download-card" href="https://github.com/fsocietyshinjuu/peer2share/releases/latest" target="_blank" rel="noopener">
+                <span class="download-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.7-4ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.5Z" /></svg>
+                </span>
+                <div><strong>macOS</strong><span>Disk image (.dmg) · Intel &amp; Apple silicon</span></div>
+                <svg class="download-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+              </a>
+              <a class="download-card" href="https://github.com/fsocietyshinjuu/peer2share/releases/latest" target="_blank" rel="noopener">
+                <span class="download-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2C9.8 2 8 3.8 8 6c0 .4 0 .7.1 1C5.7 7.6 4 9.9 4 12.5c0 1.1.3 2.2.9 3.1-.5.5-.8 1.2-.8 1.9 0 1.6 1.3 2.9 2.9 2.9.9 0 1.7-.4 2.3-1 .5.2 1.1.3 1.7.4.3 1.2 1.4 2.2 3 2.2 1.6 0 3-1.3 3-3v-1.5c1.2-1 2-2.6 2-4.4 0-1.3-.4-2.5-1.2-3.5.1-.4.2-.8.2-1.2 0-2.2-1.8-4-4-4-.9 0-1.7.3-2.4.8C13.2 2.3 12.6 2 12 2Zm0 1.7c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9ZM8.8 9.2c.6 0 1.1.5 1.1 1.1s-.5 1.1-1.1 1.1-1.1-.5-1.1-1.1.5-1.1 1.1-1.1Zm6.4 0c.6 0 1.1.5 1.1 1.1s-.5 1.1-1.1 1.1-1.1-.5-1.1-1.1.5-1.1 1.1-1.1Zm-3.2 3.4c1.6 0 3 .8 3.8 2.1-.9.9-2.3 1.4-3.8 1.4s-2.9-.5-3.8-1.4c.8-1.3 2.2-2.1 3.8-2.1Zm-4.9 4.8c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Zm9.8 0c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Z" /></svg>
+                </span>
+                <div><strong>Linux</strong><span>AppImage &amp; .deb · 64-bit</span></div>
+                <svg class="download-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+              </a>
+            </div>
+
+            <p class="download-note">
+              Looking for source code or older versions?
+              <a href="https://github.com/fsocietyshinjuu/peer2share/releases" target="_blank" rel="noopener">Browse all releases on GitHub</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--faq" id="faq">
+        <div class="container faq-wrap">
+          <div class="section-head section-head--left reveal">
+            <span class="eyebrow">Questions</span>
+            <h2>Good to know</h2>
+          </div>
+          <div class="faq-list reveal">
+            <details>
+              <summary>Is Peer2Share really free?</summary>
+              <p>Yes. It's open source under the MIT license. There is no paid tier, no account, and no telemetry.</p>
+            </details>
+            <details>
+              <summary>Do the computers need to be on the same network?</summary>
+              <p>For automatic discovery, yes — both on the same Wi-Fi or LAN. You can also connect by IP address, which works across VPNs and routed subnets as long as the port is reachable.</p>
+            </details>
+            <details>
+              <summary>What happens if a transfer is interrupted?</summary>
+              <p>Partial uploads are written to a temporary file and cleaned up, so the receive folder never contains half-written files. In Move mode the originals stay put until delivery is confirmed.</p>
+            </details>
+            <details>
+              <summary>Can someone on my network send me files without asking?</summary>
+              <p>No. Every sender must be paired first, and pairing requires you to accept the request on your computer. You can forget a device at any time.</p>
+            </details>
+            <details>
+              <summary>Does it work for large files and folders?</summary>
+              <p>Yes. Files stream directly to disk and are hashed as they go, so there's no practical size limit beyond your disk space. A single transfer can contain up to 20,000 files.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Peer2Share home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="22" height="22">
+                <circle cx="9.5" cy="16" r="5.4" fill="none" stroke="url(#brand-grad)" stroke-width="2.5" />
+                <circle cx="22.5" cy="16" r="5.4" fill="none" stroke="url(#brand-grad)" stroke-width="2.5" opacity="0.78" />
+                <path d="M13.2 13.3h5.6M13.2 18.7h5.6" stroke="url(#brand-grad)" stroke-width="2.3" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Peer2Share</span>
+          </a>
+          <p>Send, share, copy, and move files directly between your computers. No cloud, no accounts, no limits.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <strong>Product</strong>
+            <a href="#features">Features</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#download">Download</a>
+          </div>
+          <div>
+            <strong>Project</strong>
+            <a href="https://github.com/fsocietyshinjuu/peer2share" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/fsocietyshinjuu/peer2share/releases" target="_blank" rel="noopener">Releases</a>
+            <a href="https://github.com/fsocietyshinjuu/peer2share/issues" target="_blank" rel="noopener">Issues</a>
+          </div>
+          <div>
+            <strong>Legal</strong>
+            <a href="https://github.com/fsocietyshinjuu/peer2share/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+            <a href="https://github.com/fsocietyshinjuu/peer2share/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="year">2026</span> Shinjuu. Peer2Share is open source software.</span>
+        <span>Built with Electron, React, and TypeScript.</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
