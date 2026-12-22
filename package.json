@@ -2,7 +2,10 @@
   "name": "peer2share",
   "version": "1.0.0",
   "description": "Send, share, copy, and move files directly between computers on your local network. No cloud, no accounts, no size limits.",
-  "author": "Shinjuu",
+  "author": {
+    "name": "Shinjuu",
+    "email": "fsociety.shinjuu@gmail.com"
+  },
   "license": "MIT",
   "main": "electron/main.cjs",
   "homepage": "https://github.com/fsocietyshinjuu/peer2share#readme",

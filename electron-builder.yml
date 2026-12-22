@@ -56,6 +56,7 @@ mac:
 linux:
   icon: build/icons
   category: Network
+  maintainer: Shinjuu <fsociety.shinjuu@gmail.com>
   synopsis: Direct file sharing between computers on your local network
   target:
     - target: AppImage
