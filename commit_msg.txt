@@ -1,1 +1,1 @@
-\"mobile transfer feature\"  
+\"feat: mobile transfer - Android/iOS via QR scan + same-network detection\"  
