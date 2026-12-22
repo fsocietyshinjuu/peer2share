@@ -4,11 +4,13 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Download,
   FolderPlus,
   LoaderCircle,
   Monitor,
   MoveRight,
   Network,
+  QrCode,
   Send,
   ShieldCheck,
   WifiOff,
@@ -28,6 +30,7 @@ interface SendViewProps {
   onClear: () => void;
   onSend: (payload: { deviceId: string; mode: TransferMode; paths: string[] }) => Promise<boolean>;
   onNavigate: (view: ViewId) => void;
+  onOpenPhoneQr: () => void;
   onError: (message: string) => void;
 }
 
@@ -40,6 +43,7 @@ export default function SendView({
   onClear,
   onSend,
   onNavigate,
+  onOpenPhoneQr,
   onError,
 }: SendViewProps) {
   const [mode, setMode] = useState<TransferMode>('copy');
@@ -87,7 +91,7 @@ export default function SendView({
         <div>
           <span className="eyebrow">Direct transfer</span>
           <h1>Send files</h1>
-          <p>Copy or move files straight to another computer on your network. No cloud, no upload limits.</p>
+          <p>Copy or move files straight to another computer, phone, or tablet on your network. No cloud, no upload limits.</p>
         </div>
       </header>
 
@@ -122,11 +126,11 @@ export default function SendView({
                 <Network size={18} />
               </span>
               <div>
-                <strong>No computers paired yet</strong>
-                <span>Open Peer2Share on the other computer, then pair the two from Devices.</span>
+                <strong>No devices connected yet</strong>
+                <span>Pair another computer from Devices, or connect your Android or iPhone with the QR code below.</span>
               </div>
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => onNavigate('devices')}>
-                Pair
+                Devices
               </button>
             </div>
           ) : onlinePaired.length === 0 ? (
@@ -135,11 +139,11 @@ export default function SendView({
                 <WifiOff size={18} />
               </span>
               <div>
-                <strong>No paired computer is online</strong>
+                <strong>No paired device is online</strong>
                 <span>
                   {nearbyUnpaired.length > 0
                     ? `${pluralize(nearbyUnpaired.length, 'nearby computer is', 'nearby computers are')} visible but not paired yet.`
-                    : 'Make sure Peer2Share is open on the other computer and both are on the same network.'}
+                    : 'Make sure Peer2Share is open on the other computer, or open the Peer2Share page on your phone.'}
                 </span>
               </div>
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => onNavigate('devices')}>
@@ -147,9 +151,10 @@ export default function SendView({
               </button>
             </div>
           ) : (
-            <div className="device-options" role="radiogroup" aria-label="Destination computer">
+            <div className="device-options" role="radiogroup" aria-label="Destination device">
               {paired.map((device) => {
                 const active = device.id === selectedId && device.online;
+                const isPhone = device.kind === 'mobile';
                 return (
                   <button
                     key={device.id}
@@ -157,14 +162,14 @@ export default function SendView({
                     role="radio"
                     aria-checked={active}
                     disabled={!device.online}
-                    className={`device-option${active ? ' is-selected' : ''}${!device.online ? ' is-offline' : ''}`}
+                    className={`device-option${active ? ' is-selected' : ''}${!device.online ? ' is-offline' : ''}${isPhone ? ' device-option--mobile' : ''}`}
                     onClick={() => setSelectedId(device.id)}
                   >
                     <DeviceGlyph platform={device.platform} tone={active ? 'violet' : 'plain'} />
                     <span className="device-option-text">
                       <span className="device-option-name">{device.name}</span>
                       <span className="device-option-meta">
-                        {platformLabel(device.platform)} · {device.host}
+                        {platformLabel(device.platform)} · {isPhone ? 'Connected by QR' : device.host}
                       </span>
                     </span>
                     <span className={`device-status${device.online ? ' is-online' : ''}`}>
@@ -179,6 +184,20 @@ export default function SendView({
               })}
             </div>
           )}
+
+          <button type="button" className="phone-cta" onClick={onOpenPhoneQr}>
+            <span className="phone-cta-icon" aria-hidden="true">
+              <QrCode size={18} />
+            </span>
+            <span className="phone-cta-text">
+              <strong>Send to an Android or iPhone</strong>
+              <span>Scan a QR code with the phone camera — no app needed.</span>
+            </span>
+            <span className="phone-cta-action">
+              Show QR <ArrowRight size={14} />
+            </span>
+          </button>
+        </section>
         </section>
 
         <section className="panel mode-panel" aria-labelledby="mode-heading">
@@ -229,13 +248,19 @@ export default function SendView({
           {mode === 'move' && (
             <p className="mode-note mode-note--move">
               <ShieldCheck size={15} />
-              Originals are only removed after every file passes its SHA-256 integrity check.
+              {selected?.kind === 'mobile'
+                ? 'Originals are only removed after the phone finishes saving every file.'
+                : 'Originals are only removed after every file passes its SHA-256 integrity check.'}
             </p>
           )}
           {items.length > 0 && paired.length > 0 && (
             <div className="receiver-note">
-              <FolderPlus size={15} />
-              <span>The other computer chooses its own receive folder in its settings.</span>
+              {selected?.kind === 'mobile' ? <Download size={15} /> : <FolderPlus size={15} />}
+              <span>
+                {selected?.kind === 'mobile'
+                  ? 'The phone saves each file through its browser — look for it in Downloads or Files.'
+                  : 'The other computer chooses its own receive folder in its settings.'}
+              </span>
             </div>
           )}
         </section>
@@ -255,8 +280,10 @@ export default function SendView({
                 </strong>
                 <span>
                   {selected
-                    ? `${mode === 'move' ? 'Move' : 'Copy'} to ${selected.name}`
-                    : 'Choose an online computer to continue'}
+                    ? selected.kind === 'mobile'
+                      ? `${mode === 'move' ? 'Move' : 'Copy'} to ${selected.name} — it saves from its browser`
+                      : `${mode === 'move' ? 'Move' : 'Copy'} to ${selected.name}'
+                    : 'Choose an online device to continue'}
                 </span>
               </div>
             </>

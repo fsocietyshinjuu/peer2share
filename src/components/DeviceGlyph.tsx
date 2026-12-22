@@ -1,9 +1,11 @@
 import type { LucideIcon } from 'lucide-react';
-import { Monitor, Laptop, Terminal } from 'lucide-react';
+import { Monitor, Laptop, Terminal, Smartphone, TabletSmartphone } from 'lucide-react';
 
 export function platformIcon(platform: string): LucideIcon {
   if (platform === 'darwin') return Laptop;
   if (platform === 'linux') return Terminal;
+  if (platform === 'android') return Smartphone;
+  if (platform === 'ios') return TabletSmartphone;
   return Monitor;
 }
 

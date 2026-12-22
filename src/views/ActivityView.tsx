@@ -45,6 +45,7 @@ function progressPercent(transfer: TransferDto): number {
 }
 
 function activeLabel(transfer: TransferDto): string {
+  if (transfer.status === 'waiting') return 'Open the page on the phone and tap Save';
   if (transfer.direction === 'in') {
     if (transfer.status === 'completing') return 'Finishing up…';
     return transfer.filesDone === 0 && transfer.transferredBytes === 0 ? 'Getting ready to receive…' : 'Receiving';
@@ -75,8 +76,9 @@ function ActiveTransferCard({
   const [cancelling, setCancelling] = useState(false);
   const percent = progressPercent(transfer);
   const isOutgoing = transfer.direction === 'out';
+  const waiting = transfer.status === 'waiting';
   const canCancel = isOutgoing && transfer.status !== 'completing' && transfer.status !== 'cancelling';
-  const etaText = transfer.speedBps > 0 ? `${formatEta(transfer.etaSeconds)} left` : 'Calculating…';
+  const etaText = waiting ? 'Waiting for phone' : transfer.speedBps > 0 ? `${formatEta(transfer.etaSeconds)} left` : 'Calculating…';
 
   const handleCancel = async () => {
     setCancelling(true);
@@ -97,9 +99,7 @@ function ActiveTransferCard({
         </span>
         <div className="transfer-info">
           <div className="transfer-title-row">
-            <h3>
-              {isOutgoing ? `${transfer.mode === 'move' ? 'Moving' : 'Sending'} to ${transfer.peerName}` : `Receiving from ${transfer.peerName}`}
-            </h3>
+            <h3>{title}</h3>
             <span className="mode-chip">{transfer.mode === 'move' ? 'Move' : 'Copy'}</span>
           </div>
           <p className="transfer-sub">
@@ -245,7 +245,7 @@ export default function ActivityView({
           <EmptyState
             icon={History}
             title="Nothing transferred yet"
-            description="Send a file to a paired computer and its progress will show up here. Everything you send or receive is listed for later."
+            description="Send a file to a paired computer or connected phone and its progress will show up here. Everything you send or receive is listed for later."
             action={
               <button type="button" className="btn btn-primary" onClick={onGoSend}>
                 <Send size={16} /> Send your first file
@@ -261,6 +261,11 @@ export default function ActivityView({
                 <h2 id="in-progress-heading">
                   In progress <span className="count-badge count-badge--live">{active.length}</span>
                 </h2>
+                {active.some((transfer) => transfer.status === 'waiting') && (
+                  <span className="searching-indicator">
+                    <span className="pulse-dot" /> Waiting for a phone to save from its browser
+                  </span>
+                )}
               </div>
               <div className="transfer-stack">
                 {active.map((transfer) => (

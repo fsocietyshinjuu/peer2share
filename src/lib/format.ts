@@ -81,6 +81,9 @@ export function platformLabel(platform: string): string {
   if (platform === 'win32') return 'Windows';
   if (platform === 'darwin') return 'macOS';
   if (platform === 'linux') return 'Linux';
+  if (platform === 'android') return 'Android';
+  if (platform === 'ios') return 'iPhone / iPad';
+  if (platform === 'mobile') return 'Phone or tablet';
   return 'Desktop';
 }
 

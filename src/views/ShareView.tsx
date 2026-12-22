@@ -125,7 +125,7 @@ export default function ShareView({
         <div>
           <span className="eyebrow">Share a link</span>
           <h1>Share files</h1>
-          <p>Turn files or folders into a private link on your network. Anyone with the link can download in their browser.</p>
+          <p>Turn files or folders into a private link on your network. Anyone with the link can download in their browser — phone, tablet, or computer.</p>
         </div>
       </header>
 
@@ -173,7 +173,7 @@ export default function ShareView({
               <Clock size={15} /> Link stops working automatically when it expires
             </li>
             <li>
-              <Link2 size={15} /> Works in any browser — no app needed to receive
+              <Link2 size={15} /> Works in any browser, including phones — no app needed
             </li>
           </ul>
           {localOnly && (

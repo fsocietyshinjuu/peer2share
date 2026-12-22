@@ -10,20 +10,31 @@ import {
   Unlink,
   Wifi,
 } from 'lucide-react';
-import type { ConfigState, Device, NetworkState, ToastType } from '../types';
+import type { ConfigState, Device, MobileInfo, NetworkState, ToastType } from '../types';
 import DeviceGlyph from '../components/DeviceGlyph';
 import EmptyState from '../components/EmptyState';
+import { PhoneConnect } from '../components/PhoneConnect';
 import { platformLabel, pluralize } from '../lib/format';
 
 interface DevicesViewProps {
   devices: Device[];
   config: ConfigState;
   network: NetworkState;
+  mobile: MobileInfo;
   platform: string;
   notify: (type: ToastType, title: string, message?: string) => void;
+  onRotateMobileKey: () => Promise<void>;
 }
 
-export default function DevicesView({ devices, config, network, platform, notify }: DevicesViewProps) {
+export default function DevicesView({
+  devices,
+  config,
+  network,
+  mobile,
+  platform,
+  notify,
+  onRotateMobileKey,
+}: DevicesViewProps) {
   const [manualInput, setManualInput] = useState('');
   const [connecting, setConnecting] = useState(false);
   const [pendingPairId, setPendingPairId] = useState<string | null>(null);
@@ -31,8 +42,9 @@ export default function DevicesView({ devices, config, network, platform, notify
   const [refreshing, setRefreshing] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const paired = devices.filter((device) => device.paired);
-  const nearby = devices.filter((device) => !device.paired);
+  const phones = devices.filter((device) => device.kind === 'mobile');
+  const paired = devices.filter((device) => device.paired && device.kind !== 'mobile');
+  const nearby = devices.filter((device) => !device.paired && device.kind !== 'mobile');
   const pendingDevice = pendingPairId ? devices.find((device) => device.id === pendingPairId) : null;
 
   useEffect(() => {
@@ -74,12 +86,22 @@ export default function DevicesView({ devices, config, network, platform, notify
   };
 
   const handleForget = async (device: Device) => {
+    if (forgettingId) return;
+    const isPhone = device.kind === 'mobile';
     setForgettingId(device.id);
     try {
       await window.peer2share.forgetDevice(device.id);
-      notify('info', 'Computer removed', `${device.name} is no longer paired with this computer.`);
+      if (isPhone) {
+        notify('info', 'Phone disconnected', `${device.name} was disconnected and needs a new QR scan to reconnect.`);
+      } else {
+        notify('info', 'Computer removed', `${device.name} is no longer paired with this computer.`);
+      }
     } catch (error) {
-      notify('error', 'Could not remove computer', error instanceof Error ? error.message : 'Try again.');
+      notify(
+        'error',
+        isPhone ? 'Could not disconnect phone' : 'Could not remove computer',
+        error instanceof Error ? error.message : 'Try again.',
+      );
     } finally {
       setForgettingId(null);
     }
@@ -119,7 +141,7 @@ export default function DevicesView({ devices, config, network, platform, notify
         <div>
           <span className="eyebrow">Network</span>
           <h1>Devices</h1>
-          <p>Pair with other computers on your network. Once paired, you can send files both ways.</p>
+          <p>Pair with other computers on your network, or connect an Android phone or iPhone with the QR code. Once connected, you can send files both ways.</p>
         </div>
         <button type="button" className="btn btn-secondary" onClick={handleRefresh} disabled={refreshing || !network.discoveryEnabled}>
           {refreshing ? <LoaderCircle size={16} className="spin" /> : <RefreshCw size={16} />}
@@ -197,6 +219,20 @@ export default function DevicesView({ devices, config, network, platform, notify
           </div>
         </div>
       )}
+
+      <section className="section-block" aria-labelledby="phones-heading">
+        <div className="section-head">
+          <h2 id="phones-heading">
+            Phones &amp; tablets {phones.length > 0 && <span className="count-badge">{phones.length}</span>}
+          </h2>
+          <span className="searching-indicator">
+            <span className="pulse-dot" /> Detected automatically on your network
+          </span>
+        </div>
+        <div className="panel phone-panel">
+          <PhoneConnect mobile={mobile} phones={phones} onForget={handleForget} onRotate={onRotateMobileKey} />
+        </div>
+      </section>
 
       <section className="section-block" aria-labelledby="paired-heading">
         <div className="section-head">
@@ -295,7 +331,7 @@ export default function DevicesView({ devices, config, network, platform, notify
         <ShieldCheck size={19} />
         <div>
           <strong>Pairing always takes two approvals</strong>
-          <span>A computer can only send files to you after you accept its request. You can remove a pairing at any time.</span>
+          <span>A computer can only send files to you after you accept its request. Phones connect only with a fresh QR scan from this computer, and you can disconnect any device at any time.</span>
         </div>
       </div>
     </div>

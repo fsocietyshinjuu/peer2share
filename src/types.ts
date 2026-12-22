@@ -13,7 +13,10 @@ export type TransferStatus =
   | 'completed'
   | 'failed'
   | 'cancelled'
-  | 'declined';
+  | 'declined'
+  | 'waiting';
+
+export type DeviceKind = 'computer' | 'mobile';
 
 export interface Device {
   id: string;
@@ -24,6 +27,13 @@ export interface Device {
   paired: boolean;
   online: boolean;
   lastSeen: number | null;
+  kind?: DeviceKind;
+}
+
+export interface MobileInfo {
+  baseUrl: string;
+  qrDataUrl: string | null;
+  localOnly: boolean;
 }
 
 export interface TransferDto {
@@ -137,6 +147,7 @@ export interface AppState {
     version: string;
     platform: string;
   };
+  mobile: MobileInfo;
 }
 
 export interface ToastMessage {
@@ -176,6 +187,7 @@ export interface Peer2ShareApi {
   openExternal(url: string): Promise<{ ok: boolean }>;
   setLaunchAtLogin(enabled: boolean): Promise<ConfigState>;
   copyText(text: string): void;
+  rotateMobileKey(): Promise<MobileInfo>;
   on(channel: string, callback: (payload: any) => void): () => void;
 }
 
